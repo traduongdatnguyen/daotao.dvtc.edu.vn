@@ -1,0 +1,136 @@
+* {
+    padding: 0;
+    margin: 0;
+    list-style: none;
+}
+
+.container {
+    padding: 50px;
+    font-size: 16px;
+    margin: 0 auto;
+    overflow: auto;
+}
+
+.container ul {
+    display: flex;
+    opacity: 0;
+    visibility: hidden;
+    transform: scale(0);
+    transition: 300ms visibility, 300ms transform, 300ms opacity;
+}
+
+.container ul li {
+    flex: 1;
+    text-align: center;
+    padding: 0 10px;
+    position: relative;
+}
+
+.container ul:first-child {
+    opacity: 1;
+    visibility: visible;
+    transform: scale(1);
+}
+
+.container ul li input {
+    display: none;
+}
+
+.container ul li::before {
+    content: '';
+    position: absolute;
+    top: -1em;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: #000;
+}
+
+.container ul li:first-child::before {
+    left: 50%;
+}
+
+.container ul li:last-child::before {
+    right: 50%;
+}
+
+.container ul li label {
+    display: inline-block;
+    padding: 10px;
+    border: 2px solid #000;
+    border-radius: 5px;
+    margin-bottom: 2em;
+    position: relative;
+    white-space: nowrap;
+    box-sizing: border-box;
+    user-select: none;
+    cursor: pointer;
+}
+
+.container ul li label::after,
+.container ul li label::before {
+    content: '';
+    width: 2px;
+    position: absolute;
+    top: calc(-1em - 2px);
+    height: 1em;
+    left: 50%;
+    transition: 300ms all;
+    background: #000;
+}
+
+.container ul li label::after {
+    top: auto;
+    bottom: calc(-1em - 2px);
+    height: 0;
+}
+
+.container ul li label:last-child::after {
+    display: none;
+}
+
+.container>ul>li>label::before {
+    display: none;
+}
+
+.container ul li input:checked+label {
+    color: black;
+}
+
+.container ul li input:checked+label::after {
+    height: 1em;
+}
+
+.container ul li input:checked+label+ul {
+    opacity: 1;
+    visibility: visible;
+    transform: scale(1);
+}
+/* Định dạng đặc biệt cho từng cấp */
+label span {
+    border: 1px solid #ddd;
+    padding: 5px 10px;
+    border-radius: 5px;
+    margin-right: 5px;
+}
+
+/* Cấp 1 */
+.container > ul > li > label > span:nth-child(2) {
+    background-color: #ffc107;
+    color: #333;
+    font-weight: bold;
+}
+
+/* Cấp 2 */
+.container > ul > li > ul > li > label > span:nth-child(2) {
+    background-color: #17a2b8;
+    color: #fff;
+    font-weight: bold;
+}
+
+/* Cấp 3 */
+.container > ul > li > ul > li > ul > li > label > span:nth-child(2) {
+    background-color: #28a745;
+    color: #fff;
+    font-weight: bold;
+}

@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bảng Chấm Công</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+        }
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            margin: 20px 0;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            text-align: center;
+            padding: 8px;
+        }
+        th {
+            background-color: #f2a679;
+            color: white;
+        }
+        .buoi-lam-viec {
+            background-color: #fce4d6;
+            font-weight: bold;
+        }
+        .weekend {
+            background-color: #ffeb99;
+        }
+        #day-headers th {
+            min-width: 60px;
+        }
+    </style>
+</head>
+<body>
+
+<h1 id="title">Bảng Chấm Công</h1>
+
+<table>
+    <thead>
+        <tr>
+            <th rowspan="2">TT</th>
+            <th rowspan="2">Họ và tên</th>
+            <th rowspan="2">Chức vụ/Bộ phận</th>
+            <th rowspan="2" class="buoi-lam-viec">Buổi làm việc</th>
+            <th id="month-header" colspan="31">Ngày trong tháng</th>
+            <th rowspan="2">Phép</th>
+            <th rowspan="2">Tổng cộng ngày công</th>
+        </tr>
+        <tr id="day-headers">
+            <!-- Tạo cột cho từng ngày trong tháng -->
+        </tr>
+    </thead>
+    <tbody id="employee-data">
+        <!-- Dữ liệu nhân viên -->
+    </tbody>
+</table>
+
+<script>
+    const renderMonth = (year, month) => {
+        // Lấy số ngày trong tháng
+        const daysInMonth = new Date(year, month, 0).getDate();
+
+        // Render tiêu đề ngày
+        const dayHeaders = document.getElementById("day-headers");
+        dayHeaders.innerHTML = "";
+
+        for (let day = 1; day <= daysInMonth; day++) {
+            const date = new Date(year, month - 1, day);
+            const isWeekend = date.getDay() === 0 || date.getDay() === 6; // Chủ nhật (0) hoặc Thứ bảy (6)
+            const headerCell = `<th class="${isWeekend ? 'weekend' : ''}">${day} <br> ${date.toLocaleString('vi-VN', { weekday: 'short' })}</th>`;
+            dayHeaders.innerHTML += headerCell;
+        }
+
+        // Cập nhật tiêu đề tháng
+        document.getElementById("month-header").setAttribute("colspan", daysInMonth);
+
+        // Cập nhật tiêu đề "Bảng Chấm Công" với tháng và năm
+        const monthNames = ["Tháng 1", "Tháng 2", "Tháng 3", "Tháng 4", "Tháng 5", "Tháng 6", "Tháng 7", "Tháng 8", "Tháng 9", "Tháng 10", "Tháng 11", "Tháng 12"];
+        document.getElementById("title").innerHTML = `Bảng Chấm Công ${monthNames[month - 1]} ${year}`;
+    };
+
+    const renderEmployeeRow = (employee, daysInMonth) => {
+        const tbody = document.getElementById("employee-data");
+        const morningRow = document.createElement("tr");
+        const afternoonRow = document.createElement("tr");
+
+        // Row thông tin nhân viên
+        morningRow.innerHTML = `
+            <td rowspan="2">${employee.id}</td>
+            <td rowspan="2">${employee.name}</td>
+            <td rowspan="2">${employee.department}</td>
+            <td class="buoi-lam-viec">Sáng</td>
+        `;
+
+        afternoonRow.innerHTML = `
+            <td class="buoi-lam-viec">Chiều</td>
+        `;
+
+        // Checkbox cho mỗi ngày
+        for (let day = 1; day <= daysInMonth; day++) {
+            const date = new Date(2024, 9, day); // Tháng 10 (lưu ý tháng tính từ 0)
+            const isWeekend = date.getDay() === 0 || date.getDay() === 6;
+
+            const morningCell = `<td class="${isWeekend ? 'weekend' : ''}"><input type="checkbox"></td>`;
+            const afternoonCell = `<td class="${isWeekend ? 'weekend' : ''}"><input type="checkbox"></td>`;
+
+            morningRow.innerHTML += morningCell;
+            afternoonRow.innerHTML += afternoonCell;
+        }
+
+        // Thêm cột tổng cộng
+        morningRow.innerHTML += `<td rowspan="2">2.0</td>`;
+        morningRow.innerHTML += `<td rowspan="2">21.0</td>`;
+
+        // Thêm vào bảng
+        tbody.appendChild(morningRow);
+        tbody.appendChild(afternoonRow);
+    };
+
+    // Tạo bảng với tháng và dữ liệu cụ thể
+    const year = 2024;
+    const month = 10; // Tháng 10
+    renderMonth(year, month);
+
+    // Dữ liệu mẫu
+    const employees = [
+        { id: 1, name: "Trà Dương Đạt Nguyên", department: "Web" },
+        { id: 2, name: "Nguyễn Văn A", department: "Design" },
+        { id: 3, name: "Lê Thị B", department: "Marketing" },
+        { id: 4, name: "Trần C", department: "Sales" }
+    ];
+
+    // Render từng nhân viên
+    const daysInMonth = new Date(year, month, 0).getDate();
+    employees.forEach(employee => renderEmployeeRow(employee, daysInMonth));
+</script>
+
+</body>
+</html>

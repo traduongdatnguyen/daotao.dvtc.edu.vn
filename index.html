@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+	<!-- Meta Tags -->
+	<meta charset="utf-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="description" content="Hệ thống quản lý đào tạo - Trường cao đẳng du lịch Đà Nẵng">
+	<meta name="keywords" content="Hệ thống quản lý đào tạo, Trường cao đẳng du lịch Đà Nẵng">
+	<meta name="author" content="Trà Dương Đạt Nguyên">
+	<meta name="robots" content="index, follow">
+
+	<!-- Title -->
+	<title>Hệ thống quản lý đào tạo - Trường cao đẳng du lịch Đà Nẵng</title>
+
+	<!-- Themescript JS -->
+	<script src="assets/js/theme-script.js"></script>
+
+	<!-- Apple Touch Icon -->
+	<link rel="apple-touch-icon" sizes="180x180" href="assets/img/apple-touch-icon.png">
+
+	<!-- Favicon -->
+	<link rel="icon" href="assets/img/favicon.png" type="image/x-icon">
+	<link rel="shortcut icon" href="assets/img/favicon.png" type="image/x-icon">
+
+	<!-- Bootstrap CSS -->
+	<link rel="stylesheet" href="assets/css/bootstrap.min.css">
+
+	<!-- Tabler Icon CSS -->
+	<link rel="stylesheet" href="assets/plugins/tabler-icons/tabler-icons.css">
+
+	<!-- Datatable CSS -->
+	<link rel="stylesheet" href="assets/css/dataTables.bootstrap5.min.css">
+
+	<!-- Fontawesome CSS -->
+	<link rel="stylesheet" href="assets/plugins/fontawesome/css/fontawesome.min.css">
+	<link rel="stylesheet" href="assets/plugins/fontawesome/css/all.min.css">
+
+	<!-- Daterangepicker CSS -->
+	<link rel="stylesheet" href="assets/plugins/daterangepicker/daterangepicker.css">
+
+	<!-- Main CSS -->
+	<link rel="stylesheet" href="assets/css/style.css">
+
+</head>
+
+<body>
+
+	<!-- Main Wrapper -->
+	<div class="main-wrapper">
+
+		<div class="preloader">
+			<span class="loader"></span>
+		</div>
+
+		<!-- Header -->
+		<div class="header">
+
+			<!-- Logo -->
+			<div class="header-left active">
+				<a href="index.html" class="logo logo-normal">
+					<img src="assets/img/logo.svg" alt="Logo">
+					<img src="assets/img/white-logo.svg" class="white-logo" alt="Logo">
+				</a>
+				<a href="index.html" class="logo-small">
+					<img src="assets/img/logo-small.svg" alt="Logo">
+				</a>
+				<a id="toggle_btn" href="javascript:void(0);">
+					<i class="ti ti-arrow-bar-to-left"></i>
+				</a>
+			</div>
+			<!-- /Logo -->
+
+			<a id="mobile_btn" class="mobile_btn" href="#sidebar">
+				<span class="bar-icon">
+					<span></span>
+					<span></span>
+					<span></span>
+				</span>
+			</a>
+
+			<div class="header-user">
+				<ul class="nav justify-content-end user-menu">
+
+					<li class="nav-item">
+						<select class="p-2 rounded-2 border-0" name="" id="">
+							<option value="">Học kỳ 1 - 2025-2026</option>
+							<option value="">Học kỳ 2 - 2025-2026</option>
+						</select>
+					</li>
+					<!-- Profile Dropdown -->
+					<li class="nav-item dropdown has-arrow main-drop">
+						<a href="javascript:void(0);" class="nav-link userset" data-bs-toggle="dropdown">
+							<span class="user-info">
+								<span class="user-letter">
+									<img src="assets/img/profiles/avatar-20.jpg" alt="Profile">
+								</span>
+								<span class="badge badge-success rounded-pill"></span>
+							</span>
+						</a>
+						<div class="dropdown-menu menu-drop-user">
+							<div class="profilename">
+
+								<a class="dropdown-item" href="#">
+									<i class="ti ti-lock"></i> Thoát
+								</a>
+							</div>
+						</div>
+					</li>
+					<!-- /Profile Dropdown -->
+
+				</ul>
+			</div>
+
+			<!-- Mobile Menu -->
+			<div class="dropdown mobile-user-menu">
+				<a href="javascript:void(0);" class="nav-link dropdown-toggle" data-bs-toggle="dropdown"
+					aria-expanded="false"><i class="fa fa-ellipsis-v"></i></a>
+				<div class="dropdown-menu">
+					<a class="dropdown-item" href="index.html">
+						<i class="ti ti-layout-2"></i> Dashboard
+					</a>
+					<a class="dropdown-item" href="profile.html">
+						<i class="ti ti-user-pin"></i> My Profile
+					</a>
+					<a class="dropdown-item" href="login.html">
+						<i class="ti ti-lock"></i> Logout
+					</a>
+				</div>
+			</div>
+			<!-- /Mobile Menu -->
+
+		</div>
+		<!-- /Header -->
+
+		<!-- Sidebar -->
+		<div class="sidebar" id="sidebar">
+			<div class="sidebar-inner slimscroll">
+				<div id="sidebar-menu" class="sidebar-menu">
+					<ul>
+						<li class="clinicdropdown">
+							<a href="profile.html">
+								<img src="assets/img/profiles/avatar-14.jpg" class="img-fluid" alt="Profile">
+								<div class="user-names">
+									<h6>Xin chào,</h6>
+									<h5>Trà Dương Đạt Nguyên</h5>
+								</div>
+							</a>
+						</li>
+					</ul>
+					<ul>
+						<li>
+
+							<ul>
+								<li class="submenu">
+									<a href="javascript:void(0);"><i class="ti ti-user"></i><span>Lí lịch sinh
+											viên</span><span class="menu-arrow"></span></a>
+									<ul>
+										<li><a href="#">Quản lý lý lịch</a></li>
+
+										<li><a href="#">Khai báo tạm trú </a></li>
+									</ul>
+								</li>
+								<li class="submenu">
+									<a href="javascript:void(0);" class="subdrop active">
+										<i class="ti ti-calendar"></i><span>Thời Khóa Biểu</span><span
+											class="menu-arrow"></span>
+									</a>
+									<ul>
+										<li><a href="#" class="active">Lịch học chi tiết</a></li>
+										<li><a href="#">Lịch học theo tuần</a></li>
+										<li><a href="#">Lịch thi</a></li>
+									</ul>
+								</li>
+
+							</ul>
+						</li>
+
+					</ul>
+				</div>
+			</div>
+		</div>
+		<!-- /Sidebar -->
+
+		<!-- Page Wrapper -->
+		<div class="page-wrapper">
+			<div class="content">
+				<!-- <div class="row">
+					<div class="col-md-12">
+						<div class="page-header">
+							<div class="row align-items-center ">
+								<div class="col-md-4">
+									<h3 class="page-title">Các lớp học phần, năm học 2025 - 2026</h3>
+									<p class="text-danger">Lưu ý</p>
+								</div>
+								<div class="col-md-8 float-end ms-auto">
+									<div class="d-flex title-head">
+										<div class="daterange-picker d-flex align-items-center justify-content-center">
+											<div class="form-sort me-2">
+												<i class="ti ti-calendar"></i>
+												<input type="text" class="form-control  date-range bookingrange">
+											</div>	
+											<div class="head-icons mb-0">
+												<a href="index.html" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-original-title="Refresh"><i class="ti ti-refresh-dot"></i></a>
+												<a href="javascript:void(0);" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-original-title="Collapse" id="collapse-header"><i class="ti ti-chevrons-up"></i></a>
+											</div>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>				
+					</div>
+				</div> -->
+				<div class="row">
+					<div class="col-md-12 d-flex">
+						<div class="card flex-fill">
+							<div class="card-header border-0 pb-0">
+								<div class="bg-success p-3 rounded-2">
+									<h4 class="bg-success"><i class="ti ti-grip-vertical me-1"></i>Lịch học ngày hôm nay
+									</h4>
+
+								</div>
+
+							</div>
+							<div class="card-body">
+								<div class="table-responsive custom-table">
+									<table class="table dataTable" id="lich-hoc-hom-nay">
+										<thead class="thead-light">
+											<tr>
+												<th>#</th>
+												<th>Tên lớp học phần</th>
+												<th>Giáo viên</th>
+												<th>Tuần</th>
+												<th>Phòng</th>
+												<th>Thứ/Tiết</th>
+												<th>Xem</th>
+											</tr>
+										</thead>
+										<tbody>
+
+										</tbody>
+									</table>
+								</div>
+							</div>
+						</div>
+					</div>
+
+				</div>
+
+				<div class="row">
+					<div class="col-md-12 d-flex">
+						<div class="card flex-fill">
+							<div class="card-header border-0 pb-0">
+								<div class="bg-secondary p-3 rounded-2">
+									<h4 class="bg-secondary"><i class="ti ti-grip-vertical me-1"></i>Lịch học các ngành
+										khác!
+									</h4>
+
+								</div>
+
+							</div>
+							<div class="card-body">
+								<div class="table-responsive custom-table">
+									<table class="table dataTable" id="lich-hoc-cac-nganh-khac">
+										<thead class="thead-light">
+											<tr>
+												<th>#</th>
+												<th>Tên lớp học phần</th>
+												<th>Giáo viên</th>
+												<th>Tuần</th>
+												<th>Phòng</th>
+												<th>Thứ/Tiết</th>
+												<th>Xem</th>
+											</tr>
+										</thead>
+										<tbody>
+
+										</tbody>
+									</table>
+								</div>
+							</div>
+						</div>
+					</div>
+
+				</div>
+
+
+			</div>
+		</div>
+		<!-- /Page Wrapper -->
+
+	</div>
+	<!-- /Main Wrapper -->
+
+	<!-- jQuery -->
+	<script src="assets/js/jquery-3.7.1.min.js"></script>
+
+	<!-- Bootstrap Core JS -->
+	<script src="assets/js/bootstrap.bundle.min.js"></script>
+
+	<!-- Feather Icon JS -->
+	<script src="assets/js/feather.min.js"></script>
+
+	<!-- Slimscroll JS -->
+	<script src="assets/js/jquery.slimscroll.js"></script>
+	<script src="assets/js/jquery.slimscroll.min.js"></script>
+
+	<!-- Daterangepicker JS -->
+	<script src="assets/js/moment.min.js"></script>
+	<script src="assets/plugins/daterangepicker/daterangepicker.js"></script>
+
+	<!-- Apexchart JS -->
+	<script src="assets/plugins/apexchart/apexcharts.min.js"></script>
+	<script src="assets/plugins/apexchart/chart-data.js"></script>
+
+	<!-- Datatable JS -->
+	<script src="assets/js/jquery.dataTables.min.js"></script>
+	<script src="assets/js/dataTables.bootstrap5.min.js"></script>
+
+
+	<!-- Custom Json Js -->
+	<script src="assets/js/jsonscript.js"></script>
+
+
+	<!--- Custom Js -->
+	<script src="assets/js/script.js"></script>
+
+</body>
+
+</html>
